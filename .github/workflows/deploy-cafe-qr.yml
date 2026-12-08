@@ -32,6 +32,8 @@ jobs:
           node -e "const fs=require('fs'); const z=require('zlib'); fs.writeFileSync('_site/index.html', z.brotliDecompressSync(fs.readFileSync('cafe-qr/index.html.br')));"
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
